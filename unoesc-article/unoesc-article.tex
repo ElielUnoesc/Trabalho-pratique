@@ -1,0 +1,145 @@
+%% Classe de documento e opções
+\documentclass[%% Opções: [*] comente para remover; [>] passada para pacotes
+  article,%% Tipo de documento: article, book, report, etc. [>]
+  a4paper,%% Tamanho de papel: a4paper, letterpaper, etc. [>]
+  12pt,%% Tamanho de fonte: 10pt, 11pt, 12pt, etc. [>]
+  fleqn,%% Alinhamento de equações à esquerda (comente para centralizado) [>]
+  oneside,%% Impressão: oneside (anverso) ou twoside (anverso e verso) [>]
+  % twocolumn,%% Texto em duas colunas (comente para uma coluna) [>]
+  chapter = TITLE,%% Títulos de capítulos em maiúsculas [*]
+  section = TITLE,%% Títulos de seções (secundárias) em maiúsculas [*]
+]{abntex2}
+
+%% Pacotes utilizados
+\usepackage[%% Opções
+  BibURLs = false,%% Links de URLs nas referências: true ou false
+  ABNTNum = none,%% Estilo numérico ABNT: none (AUTOR, ANO), dflt (1) e brkt [1]
+]{unoesc-article}
+
+\usepackage{caption}
+
+
+
+
+%% Arquivo de referências
+\addbibresource{unoesc-article.bib}
+
+%% Informações do documento
+%%%% Título
+\titulo{WEB APLICATIVO PARA GERENCIAMENTO DE RECEITAS E AUXÍLIO NA BUSCA POR ATENDIMENTO DE URGÊNCIA}
+%%%% Título em outro idioma
+% \titleinenglish{%
+%   Title of the academic work or%
+%   \nextline scientific article or research project%
+% }
+%%%% Autor(es) e afiliação(ões)
+\autor{%
+  Kauan Pompermaier silvani, Eliel Bombieri Biberg %
+  \thanks{%
+    \affil{Bacharel Sistemas de Informação; UNOESC ; Chapecó}%
+    \sep\email{kauan.silvani@unoesc.edu.br}%
+  }%
+  \thanks{%
+    \affil{Bacharel Sistemas de Informação; UNOESC ; Chapecó}%
+    \sep\email{eliel.b@unoesc.edu.br}%
+  }%
+  \and Prof. Jacson Luiz Matte%
+  \thanks{%
+    \affil{Especialista em Desenvolvimento de aplicações Web; UNOPAR; Chapecó}%
+    \sep\email{jacson.matte@unoesc.edu.br.}%
+  }%
+  % \and Terceiro(a)~M.~Autor(a)%
+  % \thanks{%
+  %   \affil{Formação, Entidade, Cidade}%
+  %   \sep\email{autor3@dominio}%
+  % }%
+  % \and Quarto(a)~M.~Autor(a)%
+  % \thanks{%
+  %   \affil{Formação, Entidade, Cidade}%
+  %   \sep\email{autor4@dominio}%
+  % }%
+  % \and Quinto(a)~M.~Autor(a)%
+  % \thanks{%
+  %   \affil{Formação, Entidade, Cidade}%
+  %   \sep\email{autor5@dominio}%
+  % }%
+}
+
+\data{}
+
+%% Ferramenta para criação de índices
+\makeindex%
+\crefname{figure}{Figura}{Figuras}
+\crefname{table}{Quadro}{Quadros}
+%% Início do documento
+\begin{document}
+
+\pretextual%% Elementos pré-textuais
+
+\begin{paginadetitulo}%% Página de título
+
+    
+    % \begin{ambienteresumo}[Abstract]%% Abstract
+    % \begin{otherlanguage*}{english}%% Idioma do abstract
+    % The abstract text should place the work in the general context and the importance of the topic studied, briefly describe the objectives, the methodology adopted, the results obtained and the main conclusions, reporting the own contribution, in no more than 250 words.
+    % It should contain neither mathematical formulas nor deductions nor bibliographical citations.
+    % \palavraschave[Keywords]{word 1.\ word 2.\ word 3\ldots\ (maximum 5).}%% Keywords
+    % \end{otherlanguage*}
+    % \end{ambienteresumo}
+
+\end{paginadetitulo}
+
+\textual%% Elementos textuais
+
+\section{Introdução}\label{sec:intro}
+
+A crescente integração da tecnologia na vida cotidiana tem transformado a área da saúde, empoderando os indivíduos na gestão de sua própria jornada de cuidado. Neste cenário, a adesão a tratamentos de uso contínuo ou prolongado e o acesso eficiente a serviços de emergência emergem como desafios críticos para o paciente.
+
+De um lado, um obstáculo recorrente é o gerenciamento da validade das receitas médicas, cuja perda de prazo pode causar a interrupção abrupta da medicação. De outro, a busca por atendimento de urgência é frequentemente marcada pela incerteza e por longos tempos de espera, com pacientes sem saber qual Unidade de Pronto Atendimento (UPA) oferece o atendimento mais rápido e eficiente naquele momento.
+
+Diante dessas duas lacunas, o presente trabalho propõe o desenvolvimento de uma plataforma web integrada. A solução consiste em um sistema que, além de emitir alertas sobre o vencimento de receitas, incorpora uma funcionalidade de mapeamento de UPAs, recomendando ao usuário a unidade mais próxima e a menos lotada, com base em informações colaborativas. Este artigo apresentará a justificativa para o desenvolvimento de tal ferramenta, seus objetivos e a metodologia a ser adotada.
+
+
+\section{Delimitação do Tema}\label{sec:metod}
+
+O presente projeto delimita-se ao desenvolvimento de uma plataforma web com um duplo foco: gerenciamento de receitas e auxílio na busca por atendimento de urgência. O escopo do sistema concentra-se nas seguintes funcionalidades:
+
+    Cadastro de Usuário: Permitir que o usuário crie uma conta pessoal.
+
+    Cadastro de Receitas: Oferecer uma interface para o usuário inserir informações de suas receitas (medicamento, data de emissão, validade).
+
+    Sistema de Notificação de Receitas: Implementar alertas automáticos sobre a proximidade do vencimento das receitas cadastradas.
+
+    Mapeamento e Geolocalização de UPAs: Utilizar a localização do usuário para identificar e exibir em um mapa as UPAs mais próximas.
+
+    Sistema Colaborativo de Lotação: Implementar uma funcionalidade onde os próprios usuários possam informar o nível de lotação de uma UPA (ex: baixo, médio, alto), cujos dados servirão de base para as recomendações do sistema a outros usuários.
+
+Não fazem parte do escopo deste projeto:
+
+    A integração direta com sistemas de farmácias ou prontuários eletrônicos.
+
+    A prescrição ou indicação de medicamentos.
+
+    A verificação de lotação das UPAs através de sistemas oficiais. A funcionalidade dependerá exclusivamente de informações fornecidas de forma colaborativa pelos usuários da plataforma.
+
+    O desenvolvimento de um aplicativo móvel nativo (iOS/Android).
+  
+\section{Objetivo Geral}
+A presente proposta tem como objetivo geral desenvolver uma plataforma web destinada ao gerenciamento de receitas médicas, com um sistema de notificações proativas via pop-up para alertar a proximidade do vencimento de receitas, visando assegurar aos usuários a continuidade e adesão a tratamentos de saúde. 
+
+ 
+\section{Proposta de Justificativa}
+
+A adesão contínua a tratamentos médicos é um pilar fundamental para a manutenção da saúde e qualidade de vida, especialmente para a população adulta e idosa, que frequentemente lida com condições crônicas que exigem medicação regular. 
+Um obstáculo comum e significativo nesse processo é o gerenciamento da validade das receitas médicas. O esquecimento ou perca da data de renovação resulta na impossibilidade de adquirir o medicamento necessário, causando uma interrupção forçada no tratamento.
+
+As consequências dessa interrupção vão além do risco clínico. Ao se deparar com uma receita vencida no balcão da farmácia o paciente enfrenta frustração, estresse e a necessidade urgente de agendar uma nova consulta médica, o que pode sobrecarregar tanto o indivíduo quanto o sistema de saúde. Este cenário é particularmente crítico para idosos, que em sua maioria precisam gerenciar múltiplas receitas simultaneamente e podem ter maiores dificuldades com a organização de prazos.
+
+Diante da aparente carência de soluções digitais focadas nesse problema, o presente projeto se justifica pela sua relevância social e impacto direto no bem-estar do paciente. A proposta de desenvolver um site que envie alertas automáticos antes do vencimento das receitas ataca a raiz do problema de forma simples e eficaz. A plataforma proposta visa, portanto, empoderar os usuários, oferecendo uma ferramenta prática para o controle de sua saúde, reduzindo a descontinuidade de tratamentos.
+
+\newpage
+
+
+
+
+\end{document}
